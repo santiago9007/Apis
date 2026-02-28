@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Galería de Fotos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 10px;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .titulo {
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1 style="text-align:center;">Galería de Imágenes</h1>
+
+<div class="galeria" id="galeria"></div>
+
+<script>
+fetch("https://picsum.photos/v2/list?page=1&limit=10")
+  .then(res => res.json())
+  .then(data => {
+
+    const galeria = document.getElementById("galeria");
+
+    data.forEach(foto => {
+      const card = document.createElement("div");
+
+      card.innerHTML = `
+        <img src="https://picsum.photos/id/${foto.id}/300/200">
+        <p>Autor: ${foto.author}</p>
+      `;
+
+      galeria.appendChild(card);
+    });
+
+  });
+</script>
+
+</body>
+</html>
